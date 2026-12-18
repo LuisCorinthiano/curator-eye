@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Curator's Eye — review a spot-the-difference scene</title>
+  <meta name="description" content="The Curator's Eye is an open agentic website that reviews a spot-the-difference scene and proposes fair differences for Twinspot Atelier.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="seal" aria-hidden="true">CE</div>
+      <div>
+        <p class="eyebrow">Open Agentic Website · Companion to Twinspot Atelier</p>
+        <h1>The Curator's <span>Eye</span></h1>
+        <p class="tagline">A critical eye on spot-the-difference scenes. Review the balance of a scene, see fair proposals with reasons, and — only with your explicit approval — ask the partner studio to apply one.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="partner-banner" aria-labelledby="partner-heading">
+      <div>
+        <h2 id="partner-heading">Partner studio: Twinspot Atelier</h2>
+        <p>This site is linked to <a id="partner-link" href="https://luiscorinthiano.github.io/twinspot-atelier/" target="_blank" rel="noopener">Twinspot Atelier</a> as a partner agent website. Its network URL is <code id="partner-network-url">https://luiscorinthiano.github.io/twinspot-atelier/twinspot_atelier</code>.</p>
+      </div>
+      <div class="banner-note">
+        <strong>How the link works.</strong> The assistant reads Atelier's shared public scene summary through Atelier's action bridge. To change the scene it can only request one studio difference through Atelier's shared <code>add_difference_from_partner</code> write. Atelier accepts calls only from this site's exact origins and opens its own confirmation window before adding anything; this chat only receives the receipt.
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="card" aria-labelledby="spec-heading">
+        <p class="kicker">Standalone demo scene spec</p>
+        <h2 id="spec-heading"><span id="demo-scene-title">The Lantern Bazaar</span></h2>
+        <p id="demo-scene-summary" class="muted"></p>
+        <h3>Review criteria</h3>
+        <ul id="criteria-list" class="criteria"></ul>
+        <h3>Differences in the spec</h3>
+        <ul id="demo-diff-list" class="spec-diffs"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="review-heading">
+        <div class="card-top">
+          <div>
+            <p class="kicker">Review studio</p>
+            <h2 id="review-heading">Balance review</h2>
+          </div>
+          <button id="review-button" class="btn" type="button">Run review</button>
+        </div>
+        <div class="score-row">
+          <span id="review-score" class="score">Not reviewed</span>
+          <span id="review-verdict" class="verdict">Run the review to grade this scene's balance and see proposals.</span>
+        </div>
+        <ul id="critique-list" class="critique"></ul>
+        <h3>Proposals for the partner scene</h3>
+        <div id="proposal-list" class="proposal-list"></div>
+      </section>
+    </div>
+
+    <section class="card partner-flow" aria-labelledby="flow-heading">
+      <p class="kicker">Linked-site flow</p>
+      <h2 id="flow-heading">Read, consent, result</h2>
+      <div class="flow-grid">
+        <div>
+          <h3>Partner scene read</h3>
+          <p id="partner-read-panel" class="notice">No partner scene read recorded yet. Ask the assistant in the chat to read Twinspot Atelier's scene summary; the assistant records the partner's reply here.</p>
+        </div>
+        <div>
+          <h3>Visitor consent</h3>
+          <p id="consent-panel" class="notice">No proposal consent recorded yet. Approve a proposal to authorize asking Twinspot Atelier to apply it.</p>
+        </div>
+        <div>
+          <h3>Partner result</h3>
+          <p id="partner-result-panel" class="notice">No partner application result recorded yet.</p>
+        </div>
+      </div>
+      <p id="curator-status" class="status-line" role="status" aria-live="polite">Run the review, or ask the assistant to review the scene or read Twinspot Atelier.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask The Curator's Eye</h2>
+      <p>Ask the assistant to review the demo scene, explain its balance and proposals, read Twinspot Atelier's public scene summary, or — after you explicitly approve a proposal — request that Twinspot Atelier add that difference via its confirmation window.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The partner's network runs in this browser on your key after you allow the call; Atelier's shared write then opens its own confirmation window on Atelier's site. Nothing is sent to Twinspot Atelier until you approve a partner call and confirm in its window.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>The Curator's Eye · original code and demo spec, MIT License · built for the Open Agentic Web Challenge.</p>
+    </div>
+  </footer>
+</body>
+</html>

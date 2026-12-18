@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "curator_eye"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

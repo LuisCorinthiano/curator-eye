@@ -1,0 +1,82 @@
+{
+  "brand": "The Curator's Eye Assistant",
+  "networks": [
+    {
+      "name": "curator_eye",
+      "front_man": "curator_lead",
+      "hocon": "./curator_eye.network.json",
+      "description": "Review a spot-the-difference scene's balance, read Twinspot Atelier's public scene summary, and request an approved difference through the linked studio.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Review the demo scene and tell me how balanced its differences are.",
+        "Which proposals would make the Lantern Bazaar fairer, and why?",
+        "Read Twinspot Atelier's current scene summary and tell me what is in it.",
+        "Approve shifting the palace dome on the Lantern Bazaar and ask Twinspot Atelier to add it.",
+        "Email the review to the studio."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://luiscorinthiano.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner site Twinspot Atelier in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "curator_eye",
+    "front_man": "curator_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9b3d24"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "curator_eye",
+        "front_man": "curator_lead",
+        "aliases": [
+          "curator_eye",
+          "curator_lead"
+        ],
+        "url": "curator_eye"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_curator_state",
+      "analyze_scene",
+      "decide_proposal",
+      "record_partner_summary",
+      "record_partner_result"
+    ]
+  }
+}
