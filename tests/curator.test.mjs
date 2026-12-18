@@ -12,8 +12,8 @@ import { ScriptedModel } from "./scripted_model.mjs";
 
 const NETWORK_NAME = "curator_eye";
 const BASE = "http://127.0.0.1:18082";
-const PARTNER_URL = "http://localhost:18081/twinspot_atelier";
-const PARTNER_ORIGIN = "http://localhost:18081";
+const PARTNER_URL = "https://luiscorinthiano.github.io/twinspot-atelier/twinspot_atelier";
+const PARTNER_ORIGIN = "https://luiscorinthiano.github.io";
 const CALL_BUDGET = 16000;
 
 const { registerActions } = await import("../site-actions.js");
@@ -69,7 +69,7 @@ class TestSite {
 
   static freshPage() {
     App.page.store = new CuratorStore();
-    App.page.store.partnerLink = "http://localhost:18081/";
+    App.page.store.partnerLink = "https://luiscorinthiano.github.io/twinspot-atelier/";
     App.page.store.partnerNetworkUrl = PARTNER_URL;
     App.page.bound = false;
     return App.page;
@@ -147,7 +147,7 @@ test("front agent reads curator state through a website tool under budget", asyn
   const state = model.toolResults(1)[0].result;
   assert.equal(state.scene.id, "bazaar");
   assert.equal(state.scene.differenceCount, 8);
-  assert.equal(state.facts.partnerLink, "http://localhost:18081/");
+  assert.equal(state.facts.partnerLink, "https://luiscorinthiano.github.io/twinspot-atelier/");
   assert.equal(state.facts.partnerNetworkUrl, PARTNER_URL);
 });
 
@@ -270,7 +270,7 @@ test("site.js dialog table, greeting and page section are filled in", async () =
   assert.ok(!page.includes("TODO"));
   const section = /<section id="assistant"[\s\S]*?<\/section>/.exec(page);
   assert.ok(section && section[0].includes("agent-app"));
-  assert.ok(page.includes("http://localhost:18081/"), "partner link is set for local dev");
+  assert.ok(page.includes("https://luiscorinthiano.github.io/twinspot-atelier/"), "partner link points to deployed Atelier");
   const needsKeyEngine = (fields) => ({ mockLLM: false, publisherFundedLLM: false, byokKey: "", ...fields });
   assert.equal(AssistantMount.needsKey(needsKeyEngine({})), true);
   assert.equal(AssistantMount.needsKey(needsKeyEngine({ byokKey: "sk-visitor-0000" })), false);
