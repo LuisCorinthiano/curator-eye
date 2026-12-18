@@ -164,7 +164,7 @@
     const canvas = document.getElementById("curator-art");
     if (canvas) {
       const ctx = canvas.getContext("2d");
-      bazaar.draw(ctx, new Set(), bazaar.seed);
+      bazaar.draw(ctx, () => false, bazaar.seed);
     }
   </script>
 </body>
