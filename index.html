@@ -47,7 +47,7 @@
 
       <figure class="plate">
         <div class="plate-frame">
-          <img src="assets/lantern-bazaar.png" width="900" height="620" alt="The Lantern Bazaar: a canal night market under a crescent moon, strung with glowing lanterns, with a domed palace, spice stall, hanging rugs and a boat.">
+          <canvas id="curator-art" width="900" height="620" aria-label="The Lantern Bazaar: a canal night market under a crescent moon, strung with glowing lanterns, with a domed palace, spice stall, hanging rugs and a boat."></canvas>
         </div>
         <figcaption>
           <span class="plate-no">Plate I</span>
@@ -158,5 +158,14 @@
       <p>Open Agentic Web Challenge entry · MIT License · <a href="https://github.com/LuisCorinthiano/curator-eye">source</a></p>
     </div>
   </footer>
+
+  <script type="module">
+    import bazaar from "./js/scenes/bazaar.js";
+    const canvas = document.getElementById("curator-art");
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      bazaar.draw(ctx, new Set(), bazaar.seed);
+    }
+  </script>
 </body>
 </html>
