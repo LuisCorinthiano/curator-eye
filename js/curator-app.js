@@ -129,6 +129,9 @@ export class CuratorPage {
       head.textContent = p.title;
       const rationale = document.createElement("p");
       rationale.textContent = p.rationale;
+      const chip = document.createElement("span");
+      chip.className = "kind-chip";
+      chip.textContent = p.kind;
       const meta = document.createElement("p");
       meta.className = "proposal-meta";
       meta.textContent = `Partner target: ${p.targetId} (${p.targetLabel}) · kind: ${p.kind}`;
@@ -147,7 +150,7 @@ export class CuratorPage {
       decline.textContent = declinedAlready ? "Declined" : "Decline";
       decline.addEventListener("click", () => this.decideProposal(p.id, "declined"));
       actions.append(approve, decline);
-      card.append(head, meta, rationale, actions);
+      card.append(head, chip, meta, rationale, actions);
       this.els.proposals.append(card);
     }
     if (!review || !review.proposals.length) {
