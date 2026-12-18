@@ -1,0 +1,99 @@
+/* The Curator's Eye — editorial cream-and-ink gallery look. */
+:root {
+  --paper: #f6f0e3;
+  --paper-2: #fffaf0;
+  --ink: #1f1b16;
+  --ink-soft: #5a5145;
+  --line: #d8cbb4;
+  --accent: #9b3d24;
+  --accent-deep: #7a2c18;
+  --gold: #a97a22;
+  --teal: #1f6b63;
+  --rose: #99354a;
+  --ns-primary: #9b3d24;
+  --ns-accent: #7c5a16;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(1000px 460px at 100% -10%, #efe0c4 0%, transparent 60%),
+    radial-gradient(800px 420px at 0% 12%, #ecdfca 0%, transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+.wrap { width: min(1200px, 94vw); margin: 0 auto; }
+.site-header { padding: 2rem 0 1.1rem; }
+.header-row { display: flex; gap: 1rem; align-items: flex-start; }
+.seal {
+  width: 58px; height: 58px; flex: 0 0 58px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; letter-spacing: 0.04em;
+  background: var(--accent); color: #fff7e8; border: 3px double #f1dcb4;
+  box-shadow: 0 6px 16px rgba(70, 40, 20, 0.22);
+}
+.eyebrow { margin: 0 0 0.3rem; font-family: "Trebuchet MS", "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+h1 { margin: 0; font-size: clamp(2.1rem, 4.4vw, 3.2rem); letter-spacing: -0.015em; }
+h1 span { color: var(--accent); font-style: italic; }
+.tagline { margin: 0.4rem 0 0; max-width: 70ch; color: var(--ink-soft); font-size: 1.02rem; }
+h2 { margin: 0 0 0.35rem; font-size: 1.45rem; }
+h3 { margin: 1rem 0 0.4rem; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+p { margin: 0 0 0.65rem; }
+code { font-family: Consolas, "Lucida Console", monospace; font-size: 0.86em; background: #efe6d3; padding: 0.08rem 0.32rem; border-radius: 5px; }
+.card, .partner-banner, .assistant {
+  background: linear-gradient(180deg, var(--paper-2), #fbf3e4);
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(70, 45, 20, 0.1);
+}
+.partner-banner { padding: 1rem 1.2rem; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.partner-banner h2 { margin-bottom: 0.3rem; }
+.banner-note { background: #f1e6d1; border: 1px dashed #c9b58f; border-radius: 12px; padding: 0.75rem 0.85rem; font-size: 0.88rem; color: #463d32; }
+a { color: var(--accent); font-weight: 700; }
+a:hover { color: var(--accent-deep); }
+.columns { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1rem; margin-bottom: 1rem; }
+.card { padding: 1.1rem 1.2rem; }
+.kicker { margin: 0 0 0.25rem; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.muted { color: var(--ink-soft); font-size: 0.93rem; }
+.criteria { margin: 0 0 0.4rem; padding-left: 1.15rem; font-size: 0.92rem; color: #3d352b; }
+.criteria li { margin-bottom: 0.25rem; }
+.spec-diffs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.34rem; }
+.spec-diffs li { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.9rem; padding: 0.32rem 0.45rem; background: #f4ebd9; border: 1px solid #e4d6bb; border-radius: 8px; }
+.kind-tag { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.12rem 0.36rem; border-radius: 999px; background: #e5d2ac; color: #5a3b12; font-weight: 700; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 10px; padding: 0.55rem 0.95rem; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; background: linear-gradient(180deg, var(--accent), var(--accent-deep)); color: #fff7ec; box-shadow: 0 4px 12px rgba(90, 40, 20, 0.22); }
+.btn:hover { filter: brightness(1.07); }
+.btn.ghost { background: #fff7ea; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.btn.small { padding: 0.38rem 0.68rem; font-size: 0.8rem; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.score-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; background: #f3e9d6; border: 1px solid #e2d2b4; border-radius: 12px; padding: 0.6rem 0.75rem; margin: 0.5rem 0 0.6rem; }
+.score { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-weight: 700; font-size: 1rem; color: var(--accent); white-space: nowrap; }
+.verdict { font-size: 0.9rem; color: #40372c; }
+.critique { margin: 0 0 0.4rem; padding-left: 1.15rem; font-size: 0.92rem; color: #3d352b; }
+.proposal-list { display: grid; gap: 0.7rem; }
+.proposal { background: #fffdf7; border: 1px solid #decfb2; border-radius: 12px; padding: 0.75rem 0.85rem; }
+.proposal h3 { margin: 0 0 0.15rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.proposal-meta { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.76rem; color: var(--teal); margin-bottom: 0.3rem; }
+.proposal p { font-size: 0.9rem; color: #3f362b; }
+.proposal-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.35rem; }
+.partner-flow { margin-bottom: 1rem; }
+.flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.flow-grid h3 { margin-top: 0; }
+.notice { background: #f3ead9; border: 1px solid #e0d0b3; border-radius: 10px; padding: 0.6rem 0.7rem; font-size: 0.88rem; color: #40372c; margin: 0; }
+.notice.approved { background: #e5f0e4; border-color: #b7d2b3; color: #234021; }
+.notice.declined { background: #f6e3e0; border-color: #dfb8b1; color: #5a241c; }
+.status-line { margin: 0.8rem 0 0; padding: 0.5rem 0.7rem; border-radius: 10px; background: #f1e6d1; border: 1px solid #d8c5a0; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.88rem; color: #40372c; }
+.status-line.bad { background: #f6e3e0; border-color: #dfb8b1; color: #5a241c; }
+.assistant { padding: 1.2rem 1.25rem 1.35rem; margin-bottom: 1rem; }
+.assistant h2 { font-size: 1.6rem; }
+.assistant p { max-width: 95ch; }
+.assistant-note { font-size: 0.83rem; color: var(--ink-soft); }
+#assistant-status { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 0.83rem; color: var(--ink-soft); }
+.site-footer { padding: 0.4rem 0 2rem; color: var(--ink-soft); font-size: 0.8rem; text-align: center; }
+@media (max-width: 900px) {
+  .columns, .partner-banner, .flow-grid { grid-template-columns: 1fr; }
+}
+/* Site generic rules above must not leak into the assistant's own components. */
+#agent-app button:hover { filter: none; }
+.assistant-review { font-family: Georgia, "Times New Roman", serif; }
