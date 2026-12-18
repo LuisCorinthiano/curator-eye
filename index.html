@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Curator's Eye — review a spot-the-difference scene</title>
   <meta name="description" content="The Curator's Eye is an open agentic website that reviews a spot-the-difference scene and proposes fair differences for Twinspot Atelier.">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="assistant.css">
-  <script type="module" src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="assistant.css?v=4">
+  <script type="module" src="site.js?v=4"></script>
 </head>
 <body>
   <header class="masthead">
@@ -130,6 +130,7 @@
         <p class="panel-note">Ask for a review, read Atelier's scene summary, or request an approved change.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       </div>
+      <p class="assistant-cta"><button type="button" class="model-cta" data-model-settings>Connect a model</button><span>Use your own provider key. It stays in this browser.</span></p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -167,5 +168,18 @@
       bazaar.draw(ctx, () => false, bazaar.seed);
     }
   </script>
+<script>
+// Model settings stay out of the way until asked for.
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-model-settings]");
+  if (!b) return;
+  var s = document.querySelector("#agent-app .ns-settings");
+  if (!s) return;
+  var opening = !s.classList.contains("user-open");
+  s.classList.toggle("user-open", opening);
+  if (opening) { s.open = true; b.textContent = "Hide model settings"; s.scrollIntoView({ block: "nearest" }); }
+  else { b.textContent = "Connect a model"; }
+});
+</script>
 </body>
 </html>
